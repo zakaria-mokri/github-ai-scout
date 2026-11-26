@@ -1,0 +1,798 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <meta
+    name="description"
+    content="GitHub AI Scout — self-hosted open-source project intelligence."
+  />
+
+  <meta name="theme-color" content="#0d121b" />
+
+  <title>GitHub AI Scout v1.1</title>
+
+  <!-- Application styles -->
+  <link
+    rel="stylesheet"
+    href="/static/styles.css?v=11"
+  />
+
+  <!--
+    IMPORTANT FIX:
+
+    The defer attribute ensures app.js executes
+    AFTER the HTML has been parsed.
+
+    This prevents errors such as:
+    Cannot read properties of null (addEventListener)
+
+    The version parameter also prevents stale
+    JavaScript from being loaded from browser cache.
+  -->
+
+  <script
+    src="/static/app.js?v=11"
+    defer
+  ></script>
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================== -->
+
+    <aside class="sidebar">
+
+      <!-- Brand -->
+
+      <div class="brand">
+
+        <span class="brand-icon">✳</span>
+
+        <div>
+          <strong>GitHub AI Scout</strong>
+          <small>LOCAL INTELLIGENCE</small>
+        </div>
+
+      </div>
+
+      <div class="section-label">
+        WORKSPACE
+      </div>
+
+      <!-- Navigation -->
+
+      <nav
+        class="nav"
+        aria-label="Main navigation"
+      >
+
+        <button
+          type="button"
+          class="nav-item active"
+          data-page="analyze"
+        >
+          <span>◈</span>
+          Analyze repo
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-page="watchlists"
+        >
+          <span>◎</span>
+          Watchlists
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-page="discoveries"
+        >
+          <span>⌁</span>
+          Discoveries
+        </button>
+
+        <button type="button" class="nav-item" data-page="monitor">
+          <span>▥</span>
+          Monitoring
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-page="history"
+        >
+          <span>▤</span>
+          Reports
+        </button>
+
+      </nav>
+
+      <!-- Sidebar bottom -->
+
+      <div class="sidebar-bottom">
+
+        <div class="local-panel">
+
+          <div class="local-row">
+
+            <span class="pulse"></span>
+
+            <span>
+              Self-hosted mode
+            </span>
+
+          </div>
+
+          <p>
+            GitHub intelligence without
+            paid AI subscriptions.
+          </p>
+
+        </div>
+
+        <div class="mini-footer">
+          v1.1.0 • Local AI Scout
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ===================================== -->
+    <!-- MAIN APPLICATION -->
+    <!-- ===================================== -->
+
+    <main class="main">
+
+      <!-- Top navigation -->
+
+      <header class="topbar">
+
+        <div class="breadcrumb">
+
+          Workspace
+
+          <span>/</span>
+
+          <strong id="current-page-label">
+            Analyze repository
+          </strong>
+
+        </div>
+
+        <div class="status-group">
+
+          <span
+            class="status"
+            id="ollama-status"
+          >
+            ◌ Ollama: checking
+          </span>
+
+          <span
+            class="status"
+            id="github-status"
+          >
+            ◌ GitHub
+          </span>
+
+        </div>
+
+      </header>
+
+
+      <div class="content">
+
+        <!-- ================================= -->
+        <!-- PAGE 1: REPOSITORY ANALYZER -->
+        <!-- ================================= -->
+
+        <section
+          class="page active"
+          id="page-analyze"
+        >
+
+          <!-- Hero -->
+
+          <div class="hero">
+
+            <div class="eyebrow">
+
+              REPOSITORY INTELLIGENCE
+
+              <span class="dot"></span>
+
+              POWERED BY LOCAL AI
+
+            </div>
+
+            <h1>
+              Know the repo
+              <br />
+              <span>
+                before you commit.
+              </span>
+            </h1>
+
+            <p>
+              Get a grounded quality assessment,
+              purpose compatibility score,
+              trade-offs, and smarter alternatives.
+              Your AI runs locally through Ollama.
+            </p>
+
+          </div>
+
+
+          <!-- Analysis form -->
+
+          <form
+            class="analyzer-form card"
+            id="analysis-form"
+            method="post"
+          >
+
+            <label for="repo-url">
+              GitHub repository URL
+            </label>
+
+            <div class="input-group">
+
+              <span
+                class="github-mark"
+                aria-hidden="true"
+              >
+                ◆
+              </span>
+
+              <input
+                id="repo-url"
+                name="repo-url"
+                type="url"
+                required
+                placeholder="https://github.com/owner/repository"
+                autocomplete="url"
+                pattern="https://github\.com/[^/]+/[^/]+/?"
+              />
+
+              <button
+                type="submit"
+                class="primary"
+                id="analyze-button"
+              >
+                Analyze repository
+                <span>↗</span>
+              </button>
+
+            </div>
+
+
+            <!-- User purpose -->
+
+            <label
+              class="hint-label"
+              for="purpose"
+            >
+
+              What do you want to use it for?
+
+              <span>
+                (optional — helps the AI judge fit)
+              </span>
+
+            </label>
+
+            <input
+              id="purpose"
+              name="purpose"
+              type="text"
+              maxlength="500"
+              placeholder="e.g. Professional video editing with timeline, effects and MP4 export"
+            />
+
+
+            <!-- Form features -->
+
+            <div class="form-foot">
+
+              <span>
+                ✦ Repository quality
+              </span>
+
+              <span>
+                ✦ Purpose compatibility
+              </span>
+
+              <span>
+                ✦ Local Ollama AI
+              </span>
+
+              <span>
+                ✦ Smart alternatives
+              </span>
+
+            </div>
+
+          </form>
+
+
+          <!-- Analysis status -->
+
+          <div
+            id="analysis-message"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+
+          <!-- Analysis results -->
+
+          <div
+            id="report-output"
+            aria-live="polite"
+          >
+
+            <div class="empty-state">
+
+              <div class="empty-icon">
+                ⌘
+              </div>
+
+              <h3>
+                Your analysis will appear here
+              </h3>
+
+              <p>
+                Paste a public GitHub repository URL
+                to evaluate its technical quality,
+                compatibility with your requirements,
+                strengths, weaknesses, and alternatives.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PAGE 2: WATCHLISTS -->
+        <!-- ================================= -->
+
+        <section
+          class="page"
+          id="page-watchlists"
+        >
+
+          <div class="heading">
+
+            <div>
+
+              <div class="eyebrow">
+                ALWAYS-ON DISCOVERY
+              </div>
+
+              <h1>
+                Watchlists<span class="accent">.</span>
+              </h1>
+
+              <p>
+                Track keywords and automatically
+                discover newly created GitHub
+                repositories matching your interests.
+              </p>
+
+            </div>
+
+            <div class="heading-icon">
+              ◎
+            </div>
+
+          </div>
+
+
+          <!-- Create watchlist -->
+
+          <form
+            id="watch-form"
+            class="card create-watch"
+          >
+
+            <div class="card-title">
+
+              <strong>
+                Create a keyword watchlist
+              </strong>
+
+              <span class="tag">
+                Background scanning
+              </span>
+
+            </div>
+
+
+            <div class="field-grid">
+
+              <!-- Keywords -->
+
+              <div>
+
+                <label for="watch-words">
+
+                  Keywords
+
+                  <small>
+                    comma-separated
+                  </small>
+
+                </label>
+
+                <input
+                  id="watch-words"
+                  name="keywords"
+                  required
+                  maxlength="400"
+                  placeholder="video editing, AI subtitles, video automation"
+                />
+
+              </div>
+
+
+              <!-- Check frequency -->
+
+              <div>
+
+                <label for="watch-frequency">
+                  Check frequency
+                </label>
+
+                <select
+                  id="watch-frequency"
+                  name="frequency"
+                >
+
+                  <option value="15">
+                    Every 15 minutes
+                  </option>
+
+                  <option value="30">
+                    Every 30 minutes
+                  </option>
+
+                  <option
+                    value="60"
+                    selected
+                  >
+                    Every hour
+                  </option>
+
+                  <option value="360">
+                    Every 6 hours
+                  </option>
+
+                  <option value="1440">
+                    Every day
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+
+            <div class="form-action">
+
+              <span class="help">
+                Searches new repositories,
+                filters duplicates,
+                and scores keyword relevance.
+              </span>
+
+              <button
+                class="primary"
+                type="submit"
+              >
+                + Create watchlist
+              </button>
+
+            </div>
+
+          </form>
+
+
+          <!-- Active watchlists -->
+
+          <div class="section-header">
+
+            <h2>
+              Active watchlists
+            </h2>
+
+            <button
+              type="button"
+              class="tertiary"
+              id="refresh-watchlists"
+            >
+              ↻ Refresh
+            </button>
+
+          </div>
+
+
+          <div
+            id="watch-message"
+            role="status"
+          ></div>
+
+
+          <div
+            id="watchlist-items"
+            class="stack"
+          >
+
+            <div class="empty-state compact">
+              No watchlists yet.
+            </div>
+
+          </div>
+
+
+          <div class="notice">
+
+            ◈ Scheduled checks work while
+            this app is running.
+
+            Keep the host machine on
+            for 24/7 monitoring.
+
+            GitHub Search has rate
+            and coverage limits.
+
+          </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PAGE 3: DISCOVERIES -->
+        <!-- ================================= -->
+
+        <section
+          class="page"
+          id="page-discoveries"
+        >
+
+          <div class="heading">
+
+            <div>
+
+              <div class="eyebrow">
+                FRESH FROM GITHUB
+              </div>
+
+              <h1>
+                Discoveries<span class="accent">.</span>
+              </h1>
+
+              <p>
+                Recently discovered projects
+                matching your watchlists,
+                ranked by keyword relevance.
+              </p>
+
+            </div>
+
+            <div class="heading-icon">
+              ⌁
+            </div>
+
+          </div>
+
+
+          <div class="section-header">
+
+            <h2>
+              Latest matches
+            </h2>
+
+            <button
+              type="button"
+              class="secondary"
+              id="refresh-discoveries"
+            >
+              ↻ Refresh discoveries
+            </button>
+
+          </div>
+
+
+          <div
+            id="discovery-items"
+            class="stack"
+          >
+
+            <div class="empty-state compact">
+
+              Add a watchlist and run its
+              first scan to discover projects.
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- MONITORING DASHBOARD -->
+        <section class="page" id="page-monitor">
+          <div class="heading">
+            <div>
+              <div class="eyebrow">BACKGROUND SCANNER</div>
+              <h1>Monitoring<span class="accent">.</span></h1>
+              <p>Track scan health, retry timing, discovery volume, and pending alerts.</p>
+            </div>
+            <div class="heading-icon">▥</div>
+          </div>
+          <div class="section-header">
+            <h2>Scanner overview</h2>
+            <button type="button" class="secondary" id="refresh-monitor">↻ Refresh status</button>
+          </div>
+          <div class="monitor-stats" id="monitor-stats" aria-live="polite">
+            <div class="empty-state compact">Open Monitoring to fetch scan status.</div>
+          </div>
+          <div class="section-header"><h2>Watchlist health</h2></div>
+          <div id="monitor-watchlists" class="stack"></div>
+          <div class="section-header"><h2>Recent scans</h2></div>
+          <div id="monitor-events" class="stack"></div>
+          <div class="section-header">
+            <h2>GitHub API quota</h2>
+            <button type="button" class="tertiary" id="refresh-quota">Check GitHub quota</button>
+          </div>
+          <div class="card" id="monitor-quota">Check quota only when needed; it sends a request to GitHub.</div>
+          <div class="notice">This monitor runs inside one Python server process. It cannot scan while the Mac sleeps or is off. Search result caps and GitHub indexing can leave gaps; partial coverage is flagged above.</div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- PAGE 4: SAVED REPORTS -->
+        <!-- ================================= -->
+
+        <section
+          class="page"
+          id="page-history"
+        >
+
+          <div class="heading">
+
+            <div>
+
+              <div class="eyebrow">
+                YOUR RESEARCH
+              </div>
+
+              <h1>
+                Reports<span class="accent">.</span>
+              </h1>
+
+              <p>
+                All previous repository
+                evaluations, stored locally
+                in SQLite.
+              </p>
+
+            </div>
+
+            <div class="heading-icon">
+              ▤
+            </div>
+
+          </div>
+
+
+          <div class="section-header">
+
+            <h2>
+              Recent analyses
+            </h2>
+
+            <button
+              type="button"
+              class="secondary"
+              id="refresh-history"
+            >
+              ↻ Refresh reports
+            </button>
+
+          </div>
+
+
+          <div id="compare-ui" class="card" style="margin:0 0 20px" hidden>
+            <div class="card-title"><strong>Compare two saved analyses</strong></div>
+            <div class="field-grid">
+              <div><label for="compare-left">First report</label><select id="compare-left"></select></div>
+              <div><label for="compare-right">Second report</label><select id="compare-right"></select></div>
+            </div>
+            <div class="form-action"><span class="help">Comparison uses stored evaluations, not a fresh AI review.</span><button type="button" id="compare-button" class="secondary">Compare reports</button></div>
+            <div id="compare-output"></div>
+          </div>
+
+          <div
+            id="history-items"
+            class="stack"
+          >
+
+            <div class="empty-state compact">
+
+              You haven't analyzed
+              any repositories yet.
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- APPLICATION FOOTER -->
+      <!-- ================================= -->
+
+      <footer>
+
+        GitHub AI Scout · Private by default ·
+        AI assessments are not security audits
+
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- ===================================== -->
+  <!-- GLOBAL TOAST NOTIFICATIONS -->
+  <!-- ===================================== -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- ===================================== -->
+  <!-- JAVASCRIPT FALLBACK -->
+  <!-- ===================================== -->
+
+  <noscript>
+
+    <p>
+      GitHub AI Scout requires JavaScript
+      to analyze repositories and manage
+      watchlists.
+    </p>
+
+  </noscript>
+
+</body>
+</html>
